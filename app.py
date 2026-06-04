@@ -287,6 +287,9 @@ with gr.Blocks(title="AI Learning Assistant") as demo:
         outputs=[chatbot_ui, user_input_textbox]
     )
 
+# Expose FastAPI/ASGI app for serverless deployment (Vercel)
+app = demo.app
+
 if __name__ == "__main__":
     # Launch server (compatible with local and cloud hosting)
     server_name = os.getenv("GRADIO_SERVER_NAME", "0.0.0.0")
